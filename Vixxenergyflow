@@ -1,3 +1,8 @@
+st.set_page_config(
+    page_title="Vixx Energy Flow",
+    page_icon="✨", 
+    layout="centered"
+)
 import streamlit as st
 import datetime
 import time
