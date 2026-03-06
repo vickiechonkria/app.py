@@ -1,3 +1,26 @@
+import streamlit as st
+
+# 1. This adds your logo at the very top
+# (Make sure you upload your image to GitHub and name it 'logo.png')
+st.image("logo.png", width=150)
+
+st.markdown("""
+    <style>
+    .main {
+        background-color: #FFF9F1; /* Your New Background Color */
+    }
+    .stButton>button {
+        background-color: #D4AF37; /* Your New Button Color */
+        color: white;
+        border-radius: 20px;
+        border: none;
+        font-weight: bold;
+    }
+    h1, h2, h3 {
+        color: #4A3728; /* Your New Header Color */
+    }
+    </style>
+    """, unsafe_allow_now=True)
 st.set_page_config(
     page_title="Vixx Energy Flow",
     page_icon="✨", 
