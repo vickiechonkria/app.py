@@ -1,3 +1,9 @@
+if st.button("Activate My Spark"):
+    # This creates a burst of stars/sparks instead of balloons
+    st.toast("Energy Activated...", icon="✨")
+    st.snow() # This provides the gentle falling movement
+    st.success(f"**Your Affirmation:** \n\n '{affirmations[chakra]}'")
+
 import streamlit as st
 import datetime
 import time
