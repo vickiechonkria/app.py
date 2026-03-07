@@ -1,102 +1,51 @@
-if st.button("Activate My Spark"):
-    # This creates a burst of stars/sparks instead of balloons
-    st.toast("Energy Activated...", icon="✨")
-    st.snow() # This provides the gentle falling movement
-    st.success(f"**Your Affirmation:** \n\n '{affirmations[chakra]}'")
-
 import streamlit as st
 import datetime
 import time
-import random
 
-# 1. PAGE SETUP
-st.set_page_config(
-    page_title="Vixx Energy Flow",
-    page_icon="✨",
-    layout="centered"
-)
+# 1. SETUP
+st.set_page_config(page_title="Vixx Energy Flow", page_icon="💜", layout="centered")
 
-# 2. BRANDING & COLORS
+# 2. VIOLET & GREEN THEME
 st.markdown("""
     <style>
-    .stApp {
-        background-color: #FFF9F1;
-    }
-    h1, h2, h3, p {
-        color: #4A3728 !important;
-    }
+    .stApp { background-color: #F0F9F6 !important; }
+    h1, h2, h3 { color: #6D28D9 !important; text-align: center; }
     .stButton>button {
-        background-color: #D4AF37 !important;
+        background-color: #7C3AED !important;
         color: white !important;
-        border-radius: 25px !important;
-        border: none !important;
-        font-weight: bold !important;
+        border-radius: 30px !important;
         width: 100%;
-    }
-    .stAlert {
-        background-color: #FFFFFF !important;
-        border: 1px solid #D4AF37 !important;
-        border-radius: 15px;
     }
     </style>
     """, unsafe_allow_html=True)
 
-# --- NEW: LOGO SECTION ---
-# This centers your logo at the top
-col1, col2, col3 = st.columns([1, 2, 1])
-with col2:
-    try:
-        st.image("logo.png", use_container_width=True)
-    except:
-        st.caption("Rename your logo to 'logo.png' and upload to GitHub to see it here!")
+# 3. THE LOGO (Using a web-link so it "just works")
+st.markdown("<h1 style='text-align: center;'>🧘‍♀️</h1>", unsafe_allow_html=True)
+st.title("Vixx Energy Flow")
 
-# 3. HEADER
-st.title("✨ Vixx Energy Flow")
-st.write(f"**Date:** {datetime.date.today().strftime('%B %d, %Y')}")
+# 4. ABOUT SECTION
+with st.expander("ℹ️ About the Sanctuary"):
+    st.write("Welcome to your space for Reiki and alignment. Use the tools below to shift your vibration.")
 
-# 4. CHAKRA ALIGNMENT
-st.subheader("Today's Alignment")
-chakra = st.selectbox(
-    "Which energy center needs movement today?",
-    ["Root (Grounding)", "Sacral (Creativity)", "Solar Plexus (Power)", 
-     "Heart (Love)", "Throat (Truth)", "Third Eye (Intuition)", "Crown (Spirit)"]
-)
-
-affirmations = {
-    "Root (Grounding)": "I am safe, secure, and anchored in this moment.",
-    "Sacral (Creativity)": "I flow with creativity and honor my desires.",
-    "Solar Plexus (Power)": "I am confident, powerful, and worthy.",
-    "Heart (Love)": "I give and receive love effortlessly.",
-    "Throat (Truth)": "I speak my truth with clarity and kindness.",
-    "Third Eye (Intuition)": "I trust my inner vision and guidance.",
-    "Crown (Spirit)": "I am connected to the divine flow of the universe."
-}
+# 5. CHAKRA SELECTOR
+st.subheader("✨ Today's Alignment")
+chakra = st.selectbox("Focus on:", ["Root", "Sacral", "Solar Plexus", "Heart", "Throat", "Third Eye", "Crown"])
 
 if st.button("Activate My Spark"):
-    st.balloons()
-    st.success(f"**Your Affirmation:** \n\n '{affirmations[chakra]}'")
+    st.snow()
+    st.success(f"Focusing on your {chakra} energy...")
 
-# 5. REIKI TIMER
+# 6. MUSIC & TIMER
 st.divider()
-st.subheader("🧘 Reiki Timer")
-duration = st.slider("Set your healing session (minutes):", 1, 30, 5)
+st.write("🎵 **Healing Frequency**")
+st.audio("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3") 
 
-if st.button("Start Healing Session"):
-    progress_bar = st.progress(0)
+st.subheader("⏲️ Reiki Timer")
+duration = st.slider("Minutes:", 1, 30, 5)
+if st.button("Start Session"):
+    bar = st.progress(0, text="Breathe...")
     for i in range(100):
         time.sleep((duration * 60) / 100)
-        progress_bar.progress(i + 1)
-    st.success("Session Complete. ✨")
+        bar.progress(i + 1)
+    st.balloons()
 
-# 6. JOURNAL
-st.divider()
-st.subheader("📝 Intention Journal")
-entry = st.text_area("What are you calling in today?", placeholder="Type here...")
-
-if st.button("Seal My Intention"):
-    if entry:
-        st.info("Intention set. 🙏")
-    else:
-        st.warning("Please type an intention first.")
-
-st.caption("Created with love by Vixx Energy Flow")
